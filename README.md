@@ -7,8 +7,8 @@ decisions. Raw layoff datasets are often riddled with inconsistencies,
 duplicates, and missing values that render analysis unreliable.
 
 This project builds a structured SQL data cleaning pipeline on a 
-real-world corporate layoffs dataset — transforming messy, 
-untrustworthy data into a clean, analysis-ready asset.
+real world corporate layoffs dataset transforming messy, 
+untrustworthy data into a clean, analysis ready asset.
 
 ---
 
@@ -19,8 +19,8 @@ would have produced misleading insights if analysed directly:
 - **Inconsistent industry labels** (e.g. "Crypto", "Crypto Currency", 
   "CryptoCurrency" representing the same sector)
 - **Trailing punctuation in country names** causing grouping errors
-- **Incorrect date formats** stored as text, blocking time-series analysis
-- **Blank and NULL industry values** creating gaps in sector-level reporting
+- **Incorrect date formats** stored as text, blocking time series analysis
+- **Blank and NULL industry values** creating gaps in sector level reporting
 - **Rows with no quantitative data** adding noise without analytical value
 
 ---
@@ -46,7 +46,7 @@ would have produced misleading insights if analysed directly:
 ### Stage 3: NULL & Blank Value Treatment
 - Converted blank industry strings to `NULL` for consistent handling
 - Used a **self-join strategy** to intelligently populate missing 
-  industry values — where a company appeared multiple times, 
+  industry values where a company appeared multiple times, 
   known industry values were propagated to NULL records
 - Retained NULLs where no reliable source data existed, 
   avoiding assumptions that could corrupt analysis
@@ -55,7 +55,7 @@ would have produced misleading insights if analysed directly:
 - Removed records where both `total_laid_off` and 
   `percentage_laid_off` were NULL — rows with no 
   quantitative value that would skew aggregate calculations
-- Dropped the `row_num` helper column post-cleaning 
+- Dropped the `row_num` helper column post cleaning 
   to deliver a lean, clean final table
 
 ---
@@ -99,7 +99,7 @@ would have produced misleading insights if analysed directly:
 Once cleaned, this dataset is ready for:
 - Trend analysis: which industries were hit hardest
 - Time-series: layoff waves by quarter/year
-- Geographic analysis: country and city-level impact
+- Geographic analysis: country and city level impact
 - Stage analysis: which funding stages saw most cuts
 
 > 📊 See the companion project: **Layoffs Data Exploration in SQL** 
